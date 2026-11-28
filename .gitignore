@@ -1,0 +1,26 @@
+# macOS system files
+.DS_Store
+
+# Raw sequencing data
+/data/
+
+# Reference genome and index files
+/refgenome/
+
+# Generated analysis results
+/results/
+
+# Large alignment files
+*.sam
+*.bam
+*.bai
+*.cram
+*.crai
+
+# Temporary files
+*.tmp
+*.temp
+
+# Python cache
+__pycache__/
+*.pyc
