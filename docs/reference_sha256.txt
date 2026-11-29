@@ -1,0 +1,1 @@
+62da494aaaf2df8d37b02aea3326418d3aa4537265b2edfb845e33bd90bc3665  refgenome/Gmax_275_v2.0.fa
