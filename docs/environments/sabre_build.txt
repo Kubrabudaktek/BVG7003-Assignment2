@@ -1,0 +1,21 @@
+Software: Sabre
+Source: https://github.com/najoshi/sabre
+sabre version 1.000
+Copyright (c) 2011 The Regents of University of California, Davis Campus.
+sabre is free software and comes with ABSOLUTELY NO WARRANTY.
+Distributed under the MIT License.
+
+Written by Nikhil Joshi, UC Davis Bioinformatics Core
+
+Source commit:
+039a55e500ba07b7e6432ea6ec2ddcfb3471d949
+Source working tree status:
+?? barcode.o
+?? demulti_paired.o
+?? demulti_single.o
+?? sabre
+?? sabre.o
+Architecture:
+$CONDA_ROOT/envs/varcall/bin/sabre: Mach-O 64-bit executable arm64
+Binary SHA256:
+3f17bf6bc814ae3a4b3846964878b3b10805cc50053640f0458194db94756b14  $CONDA_ROOT/envs/varcall/bin/sabre

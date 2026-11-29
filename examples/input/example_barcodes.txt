@@ -1,0 +1,2 @@
+ACGTACGTACGTA	sample01.fq
+TGCATGCATGCAT	sample02.fq

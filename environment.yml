@@ -1,0 +1,17 @@
+name: varcall
+
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+
+dependencies:
+  - python=3.11.18
+  - fastqc=0.13.0
+  - multiqc=1.35
+  - cutadapt=5.2
+  - bwa=0.7.19
+  - samtools=1.25
+  - bcftools=1.25
+  - htslib=1.25
+  - zlib
