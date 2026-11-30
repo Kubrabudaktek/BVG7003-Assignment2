@@ -67,7 +67,7 @@ compatible with different interpretations.
 This issue was investigated using separate
 Phred+33 and Phred+64 analyses.
 
-See [[08-Phred-Sensitivity-Analysis]].
+See [08-Phred-Sensitivity-Analysis](08-Phred-Sensitivity-Analysis.md).
 
 ## Post-trimming Quality Control
 

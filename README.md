@@ -723,6 +723,8 @@ BVG7003-Assignment2/
 │   ├── results/                      Statistics and reports of the course dataset run
 │   ├── qc/                           FastQC and MultiQC reports
 │   └── reference_sha256.txt          Reference genome checksum
+├── logs/
+│   └── 01_raw_fastqc.log         Manual raw FastQC log
 └── examples/
     ├── input/                        Small synthetic test files (format examples)
     └── output/                       Final VCFs of the course dataset

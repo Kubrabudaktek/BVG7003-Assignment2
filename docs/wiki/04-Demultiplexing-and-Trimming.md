@@ -146,7 +146,7 @@ investigation of the original quality encoding.
 A separate Phred+64 sensitivity analysis was
 therefore performed.
 
-See [[08-Phred-Sensitivity-Analysis]].
+See [08-Phred-Sensitivity-Analysis](08-Phred-Sensitivity-Analysis.md).
 
 ## Troubleshooting
 

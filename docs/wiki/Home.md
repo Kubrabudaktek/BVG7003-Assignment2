@@ -58,14 +58,14 @@ and annotated VCF records obtained from the manual analysis.
 
 ## Documentation
 
-1. [[01-Installation]]
-2. [[02-Input-Data]]
-3. [[03-Quality-Control]]
-4. [[04-Demultiplexing-and-Trimming]]
-5. [[05-Read-Alignment]]
-6. [[06-Variant-Calling]]
-7. [[07-Variant-Filtering]]
-8. [[08-Phred-Sensitivity-Analysis]]
-9. [[09-Functional-Annotation]]
-10. [[10-Reproducibility]]
-11. [[11-Troubleshooting-and-Limitations]]
+1. [01-Installation](01-Installation.md)
+2. [02-Input-Data](02-Input-Data.md)
+3. [03-Quality-Control](03-Quality-Control.md)
+4. [04-Demultiplexing-and-Trimming](04-Demultiplexing-and-Trimming.md)
+5. [05-Read-Alignment](05-Read-Alignment.md)
+6. [06-Variant-Calling](06-Variant-Calling.md)
+7. [07-Variant-Filtering](07-Variant-Filtering.md)
+8. [08-Phred-Sensitivity-Analysis](08-Phred-Sensitivity-Analysis.md)
+9. [09-Functional-Annotation](09-Functional-Annotation.md)
+10. [10-Reproducibility](10-Reproducibility.md)
+11. [11-Troubleshooting-and-Limitations](11-Troubleshooting-and-Limitations.md)
