@@ -1,0 +1,6 @@
+[M::bwa_idx_load_from_disk] read 0 ALT contigs
+[M::process] read 1501 sequences (165045 bp)...
+[M::mem_process_seqs] Processed 1501 reads in 0.299 CPU sec, 0.078 real sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa mem -t 4 -R @RG\tID:FC20150701_1_BC18\tSM:FC20150701_1_BC18\tPL:IONTORRENT ./refgenome/Gmax_275_v2.0.fa trimmed/FC20150701_1_BC18.trimmed.fq.gz
+[main] Real time: 0.315 sec; CPU: 0.536 sec

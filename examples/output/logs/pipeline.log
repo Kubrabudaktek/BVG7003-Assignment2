@@ -1,0 +1,79 @@
+Pipeline started: Sun Nov 29 16:24:46 EST 2026
+Validated samples: 48
+STEP 1: Raw quality control
+STEP 2: Reference genome preparation
+STEP 3: Demultiplexing
+STEP 4: Adapter and quality trimming
+STEP 5: Post-trimming quality control
+STEP 6: Read alignment
+Aligning FC20150701_1_BC09
+Aligning FC20150701_1_BC10
+Aligning FC20150701_1_BC11
+Aligning FC20150701_1_BC12
+Aligning FC20150701_1_BC13
+Aligning FC20150701_1_BC14
+Aligning FC20150701_1_BC15
+Aligning FC20150701_1_BC16
+Aligning FC20150701_1_BC17
+Aligning FC20150701_1_BC18
+Aligning FC20150701_1_BC19
+Aligning FC20150701_1_BC20
+Aligning FC20150701_1_BC21
+Aligning FC20150701_1_BC22
+Aligning FC20150701_1_BC23
+Aligning FC20150701_1_BC24
+Aligning FC20150701_1_BC25
+Aligning FC20150701_1_BC26
+Aligning FC20150701_1_BC27
+Aligning FC20150701_1_BC28
+Aligning FC20150701_1_BC29
+Aligning FC20150701_1_BC30
+Aligning FC20150701_1_BC31
+Aligning FC20150701_1_BC32
+Aligning FC20150701_1_BC41
+Aligning FC20150701_1_BC42
+Aligning FC20150701_1_BC43
+Aligning FC20150701_1_BC44
+Aligning FC20150701_1_BC45
+Aligning FC20150701_1_BC46
+Aligning FC20150701_1_BC47
+Aligning FC20150701_1_BC48
+Aligning FC20150701_1_BC49
+Aligning FC20150701_1_BC50
+Aligning FC20150701_1_BC51
+Aligning FC20150701_1_BC52
+Aligning FC20150701_1_BC53
+Aligning FC20150701_1_BC54
+Aligning FC20150701_1_BC55
+Aligning FC20150701_1_BC56
+Aligning FC20150701_1_BC57
+Aligning FC20150701_1_BC58
+Aligning FC20150701_1_BC59
+Aligning FC20150701_1_BC60
+Aligning FC20150701_1_BC61
+Aligning FC20150701_1_BC62
+Aligning FC20150701_1_BC63
+Aligning FC20150701_1_BC64
+STEP 7: Variant calling
+STEP 8: Variant normalization
+STEP 9: Site-level filtering
+STEP 10: Genotype masking
+STEP 11: Allele statistics
+STEP 12: VCF validation
+Samples: 48
+Variant records checked: 123
+Called genotypes: 1228
+Missing genotypes: 4676
+ALT genotypes: 1224
+Validation errors: 0
+All validation checks passed.
+STEP 13: Functional annotation
+Annotation integrity validation passed.
+========================================
+Pipeline completed successfully
+Samples:       48
+Raw variants: 8395
+Filtered variants: 123
+Output directory: ./results/automated_phred33
+Finished: Sun Nov 29 16:26:24 EST 2026
+========================================

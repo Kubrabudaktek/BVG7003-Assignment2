@@ -1,0 +1,103 @@
+{
+  "tag": "Cutadapt report",
+  "schema_version": [0, 3],
+  "cutadapt_version": "5.2",
+  "python_version": "3.11.18",
+  "command_line_arguments": [
+    "-j",
+    "4",
+    "-a",
+    "AGATCGGAAGAGCGGG",
+    "-q",
+    "20",
+    "--quality-base=33",
+    "-m",
+    "50",
+    "-O",
+    "5",
+    "-e",
+    "0.1",
+    "--json",
+    "logs/cutadapt/FC20150701_1_BC29.cutadapt.json",
+    "-o",
+    "trimmed/FC20150701_1_BC29.trimmed.fq.gz",
+    "demultiplexed/FC20150701_1_BC29.fq"
+  ],
+  "cores": 4,
+  "input": {
+    "path1": "demultiplexed/FC20150701_1_BC29.fq",
+    "path2": null,
+    "paired": false
+  },
+  "read_counts": {
+    "input": 1393,
+    "filtered": {
+      "too_short": 92,
+      "too_long": null,
+      "too_many_n": null,
+      "too_many_expected_errors": null,
+      "casava_filtered": null,
+      "discard_trimmed": null,
+      "discard_untrimmed": null
+    },
+    "output": 1301,
+    "reverse_complemented": null,
+    "read1_with_adapter": 839,
+    "read2_with_adapter": null
+  },
+  "basepair_counts": {
+    "input": 158321,
+    "input_read1": 158321,
+    "input_read2": null,
+    "quality_trimmed": 0,
+    "quality_trimmed_read1": 0,
+    "quality_trimmed_read2": null,
+    "poly_a_trimmed": null,
+    "poly_a_trimmed_read1": null,
+    "poly_a_trimmed_read2": null,
+    "output": 143495,
+    "output_read1": 143495,
+    "output_read2": null
+  },
+  "adapters_read1": [
+    {
+      "name": "1",
+      "total_matches": 839,
+      "on_reverse_complement": null,
+      "linked": false,
+      "five_prime_end": null,
+      "three_prime_end": {
+        "type": "regular_three_prime",
+        "sequence": "AGATCGGAAGAGCGGG",
+        "error_rate": 0.1,
+        "indels": true,
+        "error_lengths": [9, 16],
+        "matches": 839,
+        "adjacent_bases": {
+          "A": 2,
+          "C": 0,
+          "G": 835,
+          "T": 2,
+          "": 0
+        },
+        "dominant_adjacent_base": "G",
+        "trimmed_lengths": [
+          {"len": 5, "expect": 1.4, "counts": [3]},
+          {"len": 6, "expect": 0.3, "counts": [2]},
+          {"len": 9, "expect": 0.0, "counts": [27]},
+          {"len": 10, "expect": 0.0, "counts": [159, 1]},
+          {"len": 11, "expect": 0.0, "counts": [13, 1]},
+          {"len": 12, "expect": 0.0, "counts": [5, 1]},
+          {"len": 13, "expect": 0.0, "counts": [1]},
+          {"len": 14, "expect": 0.0, "counts": [1]},
+          {"len": 15, "expect": 0.0, "counts": [6, 13]},
+          {"len": 16, "expect": 0.0, "counts": [575, 4]},
+          {"len": 17, "expect": 0.0, "counts": [10, 17]}
+        ]
+      }
+    }
+  ],
+  "adapters_read2": null,
+  "poly_a_trimmed_read1": null,
+  "poly_a_trimmed_read2": null
+}

@@ -1,0 +1,61 @@
+This is cutadapt 5.2 with Python 3.11.18
+Command line parameters: -j 4 -a AGATCGGAAGAGCGGG -q 20 --quality-base=33 -m 50 -O 5 -e 0.1 --json logs/cutadapt/FC20150701_1_BC28.cutadapt.json -o trimmed/FC20150701_1_BC28.trimmed.fq.gz demultiplexed/FC20150701_1_BC28.fq
+Processing single-end reads on 4 cores ...
+
+=== Summary ===
+
+Total reads processed:                   2,869
+Reads with adapters:                     1,744 (60.8%)
+
+== Read fate breakdown ==
+Reads that were too short:                 154 (5.4%)
+Reads written (passing filters):         2,715 (94.6%)
+
+Total basepairs processed:       326,771 bp
+Quality-trimmed:                       0 bp (0.0%)
+Total written (filtered):        297,425 bp (91.0%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAAGAGCGGG; Type: regular 3'; Length: 16; Trimmed: 1744 times
+
+Minimum overlap: 5
+No. of allowed errors:
+1-9 bp: 0; 10-16 bp: 1
+
+Bases preceding removed adapters:
+  A: 0.3%
+  C: 0.0%
+  G: 99.3%
+  T: 0.2%
+  none/other: 0.2%
+WARNING:
+    The adapter is preceded by 'G' extremely often.
+    The provided adapter sequence could be incomplete at its 5' end.
+    Ignore this warning when trimming primers.
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+5	9	2.8	0	9
+6	3	0.7	0	3
+8	6	0.0	0	6
+9	71	0.0	0	69 2
+10	315	0.0	1	314 1
+11	42	0.0	1	28 14
+12	17	0.0	1	11 6
+13	1	0.0	1	1
+14	2	0.0	1	0 2
+15	31	0.0	1	17 14
+16	1185	0.0	1	1180 5
+17	51	0.0	1	15 36
+18	6	0.0	1	4 2
+21	1	0.0	1	1
+22	1	0.0	1	1
+36	1	0.0	1	1
+48	1	0.0	1	1
+60	1	0.0	1	1
+
+
+WARNING:
+    One or more of your adapter sequences may be incomplete.
+    Please see the detailed output above.

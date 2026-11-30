@@ -24,3 +24,17 @@
 # Python cache
 __pycache__/
 *.pyc
+
+# Reference index files created by the pipeline
+*.amb
+*.ann
+*.bwt
+*.pac
+*.sa
+*.fai
+
+# Local backups and manual analysis logs
+/README.md.backup
+/logs/*
+!/logs/01_raw_fastqc.log
+/sabre/

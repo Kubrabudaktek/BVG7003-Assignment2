@@ -1,0 +1,11 @@
+
+/// MultiQC 🔍 v1.35
+
+       file_search | Search path: ./results/automated_phred33/qc/raw
+       file_search | Search path: ./results/automated_phred33/qc/trimmed
+       file_search | Search path: ./results/automated_phred33/logs/cutadapt
+          cutadapt | Found 48 reports
+            fastqc | Found 49 reports
+     write_results | Data        : qc/multiqc/multiqc_data
+     write_results | Report      : qc/multiqc/multiqc_report.html
+           multiqc | MultiQC complete

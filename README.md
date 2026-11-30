@@ -26,6 +26,10 @@ Detailed methodology, parameter justification,
 errors, warnings, and troubleshooting information
 are available in the [Project Wiki](https://github.com/Kubrabudaktek/BVG7003-Assignment2/wiki).
 
+A copy of the wiki pages is also included in this
+repository in [docs/wiki/](docs/wiki/Home.md), so the
+documentation is available after `git clone`.
+
 ## 2. Pipeline Workflow
 
 ```mermaid
@@ -72,7 +76,7 @@ ARM64 processor and 16 GB of RAM.
 
 ### 4.1. Main Conda environment
 
-Clone the repository using an account with access.
+Clone the repository and create the main environment.
 
 ```bash
 git clone https://github.com/Kubrabudaktek/BVG7003-Assignment2.git
@@ -168,13 +172,37 @@ The reference genome checksum is recorded in
 
 ## 6. Usage
 
-Run the following command from the repository directory:
+Run the following commands from the repository directory,
+inside the activated `varcall` environment
+(`conda activate varcall`). All required programs must be
+available in this environment.
 
 ```bash
 chmod +x pipeline.sh
 
 ./pipeline.sh --help
 ```
+
+### Quick test with the example files
+
+The small synthetic files in `examples/input/` can be used
+to test the core pipeline with a known synthetic SNP
+(two samples, 24 reads, 300-base reference):
+
+```bash
+./pipeline.sh \
+    --reads examples/input/example_reads.fastq \
+    --barcodes examples/input/example_barcodes.txt \
+    --reference examples/input/example_reference.fa \
+    --output results/example_test \
+    --threads 2
+```
+
+The expected result is `Pipeline completed successfully`
+and one filtered SNP, `synthetic_reference:70 C>T`, with
+GT 0/0 in sample01 and 1/1 in sample02. The test was successfully completed on November 29, 2026,
+on macOS ARM64 using BCFtools 1.25.
+See [example input documentation](examples/input/README.md).
 
 ### Standard variant calling
 
@@ -531,6 +559,32 @@ Validation evidence:
 - [Reproducibility report](docs/validation/reproducibility_report.txt)
 - [VCF validation log](docs/validation/vcf_validation.log)
 
+
+### Second-dataset validation
+
+The core pipeline was successfully tested with an
+independent synthetic input dataset on November 29, 2026.
+
+| Metric | Expected | Observed |
+|---|---|---|
+| Reference length | 300 bp | 300 bp |
+| Samples | 2 | 2 |
+| Input reads | 24 | 24 |
+| Raw variants | 1 | 1 |
+| Filtered variants | 1 | 1 |
+| Variant | Position 70 C>T | Position 70 C>T |
+| sample01 genotype | 0/0 | 0/0 |
+| sample02 genotype | 1/1 | 1/1 |
+| Validation errors | 0 | 0 |
+
+Both genotypes had DP=12 and GQ=32.
+
+This test demonstrates flexibility across different
+input files, reference sequences and sample counts
+without modifying the pipeline logic.
+
+Functional annotation was not requested for this test.
+
 ## 13. Output Files
 
 The pipeline generates the following directories:
@@ -566,7 +620,87 @@ The optional annotated VCF is available at:
 The compressed VCF files are accompanied by CSI
 index files.
 
-## 14. Repository Structure
+## 14. Log Files
+
+Every run writes its logs to `<output>/logs/`.
+The main log, `logs/pipeline.log`, contains everything
+after logging starts: the start time, a `STEP n` line
+when each step starts, validation results and a final
+summary. Many failures produce an `ERROR:` message;
+inspect the last step and its tool-specific log. Early
+input checks can fail before the log is created.
+
+| Step | Log file | Contents |
+|---|---|---|
+| All | `logs/pipeline.log` | Complete run record, step progress, errors |
+| All | `logs/parameters.txt` | Input paths and all thresholds used |
+| All | `logs/software_versions.txt` | Versions of the programs used |
+| 1 Raw QC | `logs/fastqc_raw.log` | FastQC messages for the raw FASTQ |
+| 2 Reference | `logs/reference_bwa.log` | BWA indexing (only when indexes are rebuilt) |
+| 3 Demultiplexing | `logs/sabre.log` | Reads per barcode and unassigned reads |
+| 4 Trimming | `logs/cutadapt/<sample>.log` and `.cutadapt.json` | Reads with adapters, reads too short, reads and bases kept |
+| 5 Post-trimming QC | `logs/fastqc_trimmed.log`, `logs/multiqc.log` | FastQC and MultiQC messages |
+| 6 Alignment | `logs/bwa/<sample>.log`, `logs/samtools/<sample>.sort.log` | Alignment and sorting messages |
+| 6 Alignment | `alignment/mapping_summary.tsv`, `alignment/stats/` | Mapped reads, MAPQ counts, flagstat |
+| 7 Variant calling | `logs/bcftools/mpileup.log`, `logs/bcftools/call.log` | Pileup and calling messages |
+| 8 Normalization | `logs/bcftools/normalization.log` | Realigned records, REF mismatches |
+| 10 Genotype masking | `logs/bcftools/genotype_masking.log` | Number of masked genotypes by reason |
+| 12 Validation | `logs/bcftools/validation.log` | Final VCF checks and error count |
+| 13 Annotation | `logs/snpeff/annotation.log` | SnpEff messages and warnings |
+
+The complete logs of the submitted automated run are
+available in [examples/output/logs/](examples/output/logs/).
+Local paths in the submitted log copies are redacted
+for public sharing; the original run logs are retained
+locally.
+
+## 15. Troubleshooting
+
+First look at the last lines of the main log:
+
+```bash
+tail -n 30 results/example_test/logs/pipeline.log
+```
+
+The last `STEP n` line shows which step failed, and the
+corresponding log file in the table above gives the
+detailed message.
+
+| Message or symptom | Cause | Solution |
+|---|---|---|
+| `ERROR: Required software not found: <tool>` | Environment not active or Sabre not installed | `conda activate varcall`; install Sabre (section 4.2) |
+| `ERROR: Missing helper script: <name>` | `scripts/` directory missing or moved | Run `pipeline.sh` from a complete clone of the repository |
+| `ERROR: FASTQ file not found or empty` (also barcode or reference) | Wrong path | Check the path relative to the current directory |
+| `ERROR: Output directory already exists` | Protection against overwriting | Choose a new `--output` name |
+| `ERROR: Missing value for --<option>` / `Unknown argument` | Command line typing error | Check the options with `./pipeline.sh --help` |
+| `Invalid barcode row`, `Invalid barcode`, `Invalid sample filename` | Malformed barcode file | Two columns per line: barcode and `name.fq` |
+| `Duplicate barcode` / `Invalid or duplicate sample` | Repeated entries in the barcode file | Make barcodes and sample names unique (`unknown` is reserved) |
+| `Ambiguous barcode pair` | Two barcodes too similar for the allowed mismatches | Use `--mismatch 0` or correct the barcodes |
+| `ERROR: No demultiplexed reads for <sample>` | No read matched this barcode | Check barcode sequence and orientation in `logs/sabre.log` |
+| `Invalid Phred+64 quality character` | Incorrect encoding assumption or invalid input | Check the original FASTQ encoding and validity |
+| Many reads discarded in `logs/cutadapt/` | Adapter or minimum length not suitable | Review `--adapter` and `--min-length` |
+| Low mapping rate in `mapping_summary.tsv` | Wrong reference or poor trimming | Check reference identity (`docs/reference_sha256.txt`) |
+| `bcftools norm` stops with a REF mismatch | VCF and reference FASTA do not match | Use the same reference for alignment and calling |
+| Validation errors in `validation.log` | Filtering or allele statistics inconsistent | Inspect the listed positions; rerun in a new directory |
+| `diff` output after STEP 12 | Sample names differ between barcode file and VCF | Check read groups and the barcode file |
+| `SnpEff database not found` | Database not built or wrong `--snpeff-data` | Build the database (wiki page 09) |
+| Java memory error in `logs/snpeff/annotation.log` | Not enough RAM for `-Xmx8g` | Close other programs or use a computer with more memory |
+| `ERROR: Pipeline failed at line N` | A command returned an error | Open `pipeline.sh` at line N to find the command, then read its log |
+
+Warnings that do not stop the pipeline:
+
+- FastQC warnings on base composition and overrepresented
+  sequences may reflect non-random GBS representation;
+  inspect the actual reports and possible technical causes.
+- BCFtools may print a deprecation warning for `-f GQ`
+  (newer syntax: `-a GQ`); the GQ field is still written.
+- High genotype missingness is expected with sparse
+  coverage and is reported in `F_MISSING`.
+
+More detailed troubleshooting for each step is given in
+the wiki ([docs/wiki/](docs/wiki/Home.md)).
+
+## 16. Repository Structure
 
 ```text
 BVG7003-Assignment2/
@@ -581,20 +715,25 @@ BVG7003-Assignment2/
 │   ├── validate_vcf.py
 │   └── prepare_snpeff_ids.py
 ├── docs/
-│   ├── environments/
-│   ├── validation/
-│   ├── results/
-│   ├── qc/
-│   └── reference_sha256.txt
+│   ├── 01_reference_preparation.md   Reference download and validation
+│   ├── 02_raw_quality_control.md     Raw FastQC interpretation
+│   ├── wiki/                         Copy of the project wiki (step-by-step documentation)
+│   ├── environments/                 Exact package lists, Sabre build record
+│   ├── validation/                   Reproducibility and VCF validation reports
+│   ├── results/                      Statistics and reports of the course dataset run
+│   ├── qc/                           FastQC and MultiQC reports
+│   └── reference_sha256.txt          Reference genome checksum
 └── examples/
-    └── output/
+    ├── input/                        Small synthetic test files (format examples)
+    └── output/                       Final VCFs of the course dataset
+        └── logs/                     Complete logs of the automated run
 ```
 
 Raw sequencing data, reference genome files, large
 alignment files, and generated analysis directories
 are excluded from version control.
 
-## 15. Limitations
+## 17. Limitations
 
 - The workflow is designed for barcoded single-end
   sequencing data and diploid samples.
@@ -618,8 +757,10 @@ are excluded from version control.
   end to end. The Phred+64 analysis was completed
   manually, but its automated execution was not
   independently tested.
-- Fresh Conda environment installation and
-  cross-platform execution remain untested.
+- The core pipeline was successfully validated using a second,
+  synthetic dataset containing a known SNP.
+  Fresh installation and cross-platform portability
+  remain untested.
 - The separate coverage and sensitivity comparison
   analyses are not automatically generated by the
   main pipeline.
@@ -627,7 +768,7 @@ are excluded from version control.
   The current implementation uses a maximum Java
   heap size of 8 GB.
 
-## 16. Conclusion
+## 18. Conclusion
 
 The developed pipeline successfully integrates
 the main steps required to transform raw sequencing
@@ -645,7 +786,7 @@ analyses provide further information about the
 robustness and potential biological consequences
 of the identified variants.
 
-## 17. References and Software Documentation
+## 19. References and Software Documentation
 
 - BVG-7003 course materials, Week 11.
 - [Fast-GBS v2](https://github.com/jlaroche/Fast-GBS_V2)

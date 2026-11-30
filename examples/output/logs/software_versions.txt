@@ -1,0 +1,40 @@
+Python 3.11.18
+FastQC v0.13.0
+multiqc, version 1.35
+5.2
+samtools 1.25
+Using htslib 1.25
+Copyright (C) 2026 Genome Research Ltd.
+
+Samtools compilation details:
+    Features:       build=configure curses=yes 
+    CC:             arm64-apple-darwin20.0.0-clang -std=gnu23
+    CPPFLAGS:       -D_FORTIFY_SOURCE=2 -isystem $CONDA_ROOT/envs/varcall/include -mmacosx-version-min=11.3 -mmacosx-version-min=11.0
+    CFLAGS:         -Wall -ftree-vectorize -fPIC -fstack-protector-strong -O2 -pipe -isystem $CONDA_ROOT/envs/varcall/include -fdebug-prefix-map=/opt/mambaforge/envs/bioconda/conda-bld/samtools_1793130720786/work=/usr/local/src/conda/samtools-1.25 -fdebug-prefix-map=$CONDA_ROOT/envs/varcall=/usr/local/src/conda-prefix
+    LDFLAGS:        -Wl,-headerpad_max_install_names -Wl,-dead_strip_dylibs -Wl,-rpath,$CONDA_ROOT/envs/varcall/lib -L$CONDA_ROOT/envs/varcall/lib
+    HTSDIR:         
+    LIBS:           
+    CURSES_LIB:     -ltinfow -lncursesw
+
+HTSlib compilation details:
+    Features:       build=configure libcurl=yes S3=yes GCS=yes libdeflate=yes lzma=yes bzip2=yes plugins=yes plugin-path=$CONDA_ROOT/envs/varcall/libexec/htslib htscodecs=1.6.7
+    CC:             arm64-apple-darwin20.0.0-clang -std=gnu23
+    CPPFLAGS:       -D_FORTIFY_SOURCE=2 -isystem $CONDA_ROOT/envs/varcall/include -mmacosx-version-min=11.3 -mmacosx-version-min=11.0
+    CFLAGS:         -Wall -ftree-vectorize -fPIC -fstack-protector-strong -O2 -pipe -isystem $CONDA_ROOT/envs/varcall/include -fdebug-prefix-map=/opt/mambaforge/envs/bioconda/conda-bld/htslib_1793104602026/work=/usr/local/src/conda/htslib-1.25 -fdebug-prefix-map=$CONDA_ROOT/envs/varcall=/usr/local/src/conda-prefix -fvisibility=hidden
+    LDFLAGS:        -Wl,-headerpad_max_install_names -Wl,-dead_strip_dylibs -Wl,-rpath,$CONDA_ROOT/envs/varcall/lib -L$CONDA_ROOT/envs/varcall/lib -fvisibility=hidden -rdynamic
+
+HTSlib URL scheme handlers present:
+    built-in:	 file, preload, data
+    Google Cloud Storage:	 gs+http, gs+https, gs
+    libcurl:	 gophers, smtp, wss, rtsp, tftp, mqtts, pop3, imaps, pop3s, ws, ftps, ftp, gopher, imap, http, https, sftp, smtps, scp, dict, mqtt, telnet
+    Amazon S3:	 s3+https, s3, s3+http
+    crypt4gh-needed:	 crypt4gh
+    mem:	 mem
+bcftools 1.25
+Using htslib 1.25
+Copyright (C) 2026 Genome Research Ltd.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+BWA executable: $CONDA_ROOT/envs/varcall/bin/bwa
+Sabre executable: $CONDA_ROOT/envs/varcall/bin/sabre
