@@ -152,6 +152,42 @@ TGCATGCATGCAT sample02.fq
 The sample names are obtained dynamically from the
 barcode file and are not hardcoded in the pipeline.
 
+### Barcode file format conversion
+
+The second column must contain a sample filename ending
+in `.fq` or `.fastq`.
+
+If the original barcode file contains sample names
+without extensions (e.g. `CTGACCGAACGAT BC09`), convert
+the file before running the pipeline.
+
+General example:
+
+```bash
+awk 'NF==2 {print $1"\t"$2".fq"}' original_barcodes.txt \
+    > formatted_barcodes.txt
+```
+
+For the BVG-7003 workshop barcode file:
+
+```bash
+mkdir -p data
+
+awk 'NF==2 {print $1"\tFC20150701_1_"$2".fq"}' \
+    barcodes_FC20150701_1 > data/FC20150701_1.txt
+```
+
+This produces sample filenames such as
+`FC20150701_1_BC09.fq`.
+
+The resulting sample identifier in the VCF is
+`FC20150701_1_BC09`.
+
+These commands assume a headerless, two-column input
+file containing sample names without extensions.
+Use a different output filename to preserve the
+original barcode file.
+
 ### Test dataset
 
 | File | Description |
@@ -411,6 +447,20 @@ No additional missingness or minor allele frequency
 threshold was applied because of the sparse coverage
 of the course dataset.
 
+Most retained sites (116 of 123; 94.3%) have an
+alternative allele frequency of 1 (AF = 1), with all
+called genotypes being homozygous for the alternative
+allele.
+
+These sites may primarily represent differences between
+the sequenced lines and the Williams 82 reference genome
+rather than polymorphisms among the samples.
+
+However, only 12 of these sites have called genotypes
+in all 48 samples. Therefore, the high level of missing
+genotype data prevents a definitive conclusion about
+allele fixation across the entire sample set.
+
 ## 10. Phred Encoding Sensitivity Analysis
 
 The FASTQ quality character distribution raised
@@ -619,6 +669,16 @@ The optional annotated VCF is available at:
 
 The compressed VCF files are accompanied by CSI
 index files.
+
+### Understanding the VCF output
+
+For the meaning of the main VCF fields
+(CHROM, POS, REF, ALT, GT, DP, AD, GQ and QUAL), see
+[Important VCF Fields](docs/wiki/06-Variant-Calling.md#important-vcf-fields).
+
+For population-level allele statistics
+(AC, AN, AF, NS and F_MISSING), see
+[Recalculate Allele Statistics](docs/wiki/07-Variant-Filtering.md#step-4-recalculate-allele-statistics).
 
 ## 14. Log Files
 
