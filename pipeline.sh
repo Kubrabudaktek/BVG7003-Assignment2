@@ -465,6 +465,17 @@ while IFS= read -r sample; do
         "$input" \
         > "logs/cutadapt/${sample}.log" 2>&1
 
+    # Reject samples with no reads remaining after trimming.
+    # An empty gzip file may still pass the gzip integrity check.
+    retained_reads=$(python -c \
+        'import json,sys; print(json.load(open(sys.argv[1]))["read_counts"]["output"])' \
+        "logs/cutadapt/${sample}.cutadapt.json")
+
+    [[ "$retained_reads" -gt 0 ]] ||
+        fail "No reads remaining after trimming for $sample. Check Phred encoding and trimming parameters."
+
+    echo "Retained reads for $sample: $retained_reads"
+
 done < samples.txt
 
 # Check that every compressed trimmed file is complete and not corrupted.
@@ -663,6 +674,14 @@ bcftools filter \
     variants/recalculated_variants.vcf.gz
 
 bcftools index variants/filtered_variants.vcf.gz
+
+# Zero retained variants may be biologically valid.
+# Warn the user without treating this as a fatal error.
+final_variant_count=$(bcftools index -n variants/filtered_variants.vcf.gz)
+
+if [[ "$final_variant_count" -eq 0 ]]; then
+    echo "WARNING: No variants passed the final filters. Check coverage, input quality and filtering thresholds." >&2
+fi
 
 # STEP 12: Validate the final VCF.
 # validate_vcf.py independently re-checks every threshold and recalculates

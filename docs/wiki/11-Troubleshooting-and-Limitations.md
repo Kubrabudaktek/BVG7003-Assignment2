@@ -94,7 +94,7 @@ Early checks may fail before the main log is created.
 | Phred encoding must be 33 or 64 | Invalid --phred value | Use 33 or 64 |
 | Invalid barcode row / barcode / sample filename | Malformed barcode table | Two columns: barcode and name.fq |
 | Duplicate barcode / Invalid or duplicate sample | Repeated barcode table entries | Make entries unique |
-| Ambiguous barcode pair | Barcodes too similar for the mismatch setting | Use --mismatch 0 or correct barcodes |
+| Ambiguous barcode pair | Overlapping barcode matching neighborhoods | Try exact matching; prefix-overlapping barcodes remain unsupported |
 | No demultiplexed reads for SAMPLE | No read matched the barcode | Check barcode sequence and logs/sabre.log |
 | Invalid Phred+64 quality character | Incorrect encoding assumption or invalid input | Verify the original encoding and input validity |
 | SnpEff database not found | Database not built or wrong path | Build the database (page 09) |
@@ -103,6 +103,26 @@ Early checks may fail before the main log is created.
 
 The logs also provide evidence of successful
 pipeline execution.
+
+## Additional Error-Handling Checks
+
+| Problem | Pipeline behavior | Recommended action |
+|---|---|---|
+| No reads after demultiplexing | ERROR | Verify barcode sequences and sample data |
+| No reads after trimming | ERROR | Review Phred encoding and trimming parameters |
+| Zero retained variants | WARNING | Inspect coverage and filtering results |
+| Read-only reference directory | Indexing may fail | Use a writable directory or valid existing indexes |
+| Header or reversed barcode columns | ERROR | Convert to the required headerless two-column format |
+| Prefix-overlapping barcodes | ERROR | Dataset unsupported by the current barcode validator |
+
+The pipeline does not silently exclude empty samples.
+
+Incorrect Phred encoding may remain undetected because
+the quality character ranges can overlap.
+
+The positive synthetic test, zero-read negative test,
+and zero-variant warning test were successfully
+completed on November 30, 2026.
 
 ## Common Troubleshooting Commands
 

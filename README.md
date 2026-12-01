@@ -188,6 +188,25 @@ file containing sample names without extensions.
 Use a different output filename to preserve the
 original barcode file.
 
+### Additional input requirements
+
+The barcode table must not contain a header row.
+
+For a headerless file containing sample names in the
+first column and barcode sequences in the second column:
+
+```bash
+awk 'NF==2 {print $2"\t"$1".fq"}' \
+    original_barcodes.txt > formatted_barcodes.txt
+```
+
+This example assumes sample names have no file extension.
+
+Reference index files are generated next to the FASTA
+file. The reference directory must be writable if
+indexes need to be created or updated. Alternatively,
+provide a reference with valid and current indexes.
+
 ### Test dataset
 
 | File | Description |
@@ -255,6 +274,42 @@ See [example input documentation](examples/input/README.md).
 
 The output directory must not already exist.
 
+### Running the pipeline with your own dataset
+
+The pipeline is not restricted to the soybean dataset.
+Prepare compatible barcoded single-end FASTQ reads,
+a two-column barcode table and the appropriate reference
+genome for diploid variant calling.
+
+```bash
+./pipeline.sh \
+    --reads data/my_reads.fastq.gz \
+    --barcodes data/my_barcodes.txt \
+    --reference refgenome/my_reference.fa \
+    --output results/my_analysis \
+    --threads 4 \
+    --phred 33 \
+    --mismatch 0 \
+    --adapter MY_ADAPTER_SEQUENCE \
+    --min-length 50 \
+    --trim-quality 20
+```
+
+Replace the example paths and MY_ADAPTER_SEQUENCE
+with the actual inputs and adapter sequence.
+
+Select the quality encoding, barcode mismatch tolerance
+and trimming parameters appropriate for your data.
+Use a new output directory for every run.
+
+The pipeline obtains sample identifiers dynamically
+from the barcode table. No source code changes are
+required for compatible input datasets.
+
+The read-group platform label is fixed to IONTORRENT,
+and the variant filtering thresholds are fixed in the
+current implementation.
+
 ### Alternative Phred encoding
 
 The pipeline also supports Phred+64 input.
@@ -272,6 +327,14 @@ The pipeline also supports Phred+64 input.
 
 Phred+64 qualities are converted to Phred+33 before
 quality trimming and alignment.
+
+Incorrect Phred encoding may produce misleading
+quality scores, excessive read loss or unreliable
+variant calls without necessarily causing an error.
+
+Inspect the raw FastQC report and sequencing metadata
+before selecting the encoding. FastQC cannot always
+distinguish encodings with overlapping ASCII ranges.
 
 ### Functional annotation
 
@@ -635,6 +698,21 @@ without modifying the pipeline logic.
 
 Functional annotation was not requested for this test.
 
+### Error-handling validation
+
+Additional tests were completed on November 30, 2026,
+using the synthetic example dataset on macOS ARM64.
+
+| Test | Observed result |
+|---|---|
+| Standard synthetic analysis | 1 SNP; expected genotypes; 0 validation errors |
+| Minimum read length set to 1000 bp | Explicit error after trimming; pipeline stopped |
+| Reference-matching sample only | 0 variants; explicit warning; successful completion |
+
+These tests confirm the post-trimming read count
+check and zero-variant warning without changing
+the expected synthetic variant result.
+
 ## 13. Output Files
 
 The pipeline generates the following directories:
@@ -735,7 +813,7 @@ detailed message.
 | `ERROR: Missing value for --<option>` / `Unknown argument` | Command line typing error | Check the options with `./pipeline.sh --help` |
 | `Invalid barcode row`, `Invalid barcode`, `Invalid sample filename` | Malformed barcode file | Two columns per line: barcode and `name.fq` |
 | `Duplicate barcode` / `Invalid or duplicate sample` | Repeated entries in the barcode file | Make barcodes and sample names unique (`unknown` is reserved) |
-| `Ambiguous barcode pair` | Two barcodes too similar for the allowed mismatches | Use `--mismatch 0` or correct the barcodes |
+| `Ambiguous barcode pair` | Overlapping barcode matching neighborhoods | Try `--mismatch 0`; prefix-overlapping barcodes remain unsupported |
 | `ERROR: No demultiplexed reads for <sample>` | No read matched this barcode | Check barcode sequence and orientation in `logs/sabre.log` |
 | `Invalid Phred+64 quality character` | Incorrect encoding assumption or invalid input | Check the original FASTQ encoding and validity |
 | Many reads discarded in `logs/cutadapt/` | Adapter or minimum length not suitable | Review `--adapter` and `--min-length` |
@@ -746,6 +824,25 @@ detailed message.
 | `SnpEff database not found` | Database not built or wrong `--snpeff-data` | Build the database (wiki page 09) |
 | Java memory error in `logs/snpeff/annotation.log` | Not enough RAM for `-Xmx8g` | Close other programs or use a computer with more memory |
 | `ERROR: Pipeline failed at line N` | A command returned an error | Open `pipeline.sh` at line N to find the command, then read its log |
+
+Additional input and quality-control checks:
+
+| Message or symptom | Cause | Solution |
+|---|---|---|
+| No reads remaining after trimming | All reads were discarded | Check Phred encoding, adapter, quality and length thresholds |
+| No variants passed the final filters | No supported variants or insufficient coverage | Inspect mapping statistics, coverage and filtering results |
+| Reference indexing permission denied | Reference directory is not writable | Copy the reference to a writable directory or provide valid indexes |
+| Unexpected quality scores | Possible incorrect Phred encoding | Check FastQC and original sequencing metadata |
+| Barcode table contains a header or reversed columns | Unsupported input layout | Remove the header and convert to the required two-column format |
+
+Samples with no reads after demultiplexing or trimming
+cause the pipeline to stop. Samples are not silently
+excluded. If a sample genuinely has no usable data,
+document its exclusion, update the barcode table and
+rerun using a new output directory.
+
+A valid VCF containing zero variants is not automatically
+an error. The pipeline reports an explicit warning.
 
 Warnings that do not stop the pipeline:
 
@@ -800,6 +897,15 @@ are excluded from version control.
 - The workflow is designed for barcoded single-end
   sequencing data and diploid samples.
 - The original FASTQ quality encoding was uncertain.
+- Barcode matching neighborhoods must not overlap.
+  The mismatch distance over the shared prefix must
+  exceed twice the allowed number of mismatches.
+  Variable-length barcodes where one is a prefix of
+  another are unsupported even with --mismatch 0.
+- Incorrect quality encoding cannot always be
+  detected automatically.
+- Reference indexing requires write access when
+  indexes are missing or outdated.
 - Sparse genomic coverage resulted in a high
   proportion of missing genotypes.
 - Site and genotype filtering thresholds were
