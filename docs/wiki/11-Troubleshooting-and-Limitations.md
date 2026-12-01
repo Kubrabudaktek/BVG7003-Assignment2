@@ -212,9 +212,7 @@ heap size of 8 GB in the tested implementation.
 9. Functional predictions were not experimentally
    validated.
 
-10. Automated Phred+64 execution, fresh software
-    installation, and cross-platform portability
-    remain untested.
+10. Automated Phred+64 execution remains untested.
 
 ## Pipeline Scope
 

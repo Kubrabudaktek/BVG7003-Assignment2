@@ -137,9 +137,6 @@ examples/output/
 The automated Phred+64 execution has not been
 independently tested.
 
-Fresh environment installation and execution
-on other operating systems remain untested.
-
 The general pipeline was evaluated using the
 course test dataset.
 

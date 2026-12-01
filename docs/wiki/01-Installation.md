@@ -87,6 +87,3 @@ tested macOS ARM64 platform.
 
 The pipeline was executed successfully using the
 recorded software environment.
-
-Fresh installation from the YAML files and
-cross-platform execution have not yet been tested.
